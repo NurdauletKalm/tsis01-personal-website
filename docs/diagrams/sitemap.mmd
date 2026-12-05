@@ -1,0 +1,17 @@
+%% Sitemap — same 6 pages in every language; the language switch keeps the page.
+flowchart TD
+  root["/ (index.html)<br/>picks language: saved choice → browser language → kk"]
+  root --> kk["/kk/"] & ru["/ru/"] & en["/en/"]
+  subgraph lang["/{kk|ru|en}/ — identical structure"]
+    home["index.html<br/>Home"]
+    edu["education.html<br/>Education + subjects"]
+    proj["projects.html<br/>Projects + skills"]
+    act["activities.html<br/>Experience, achievements, hobbies"]
+    plans["plans.html<br/>Future plans"]
+    contact["contact.html<br/>Form, GitHub, privacy"]
+    nf["404.html"]
+  end
+  en --> home
+  home --- edu --- proj --- act --- plans --- contact
+  contact -. "POST" .-> php["/contact.php<br/>validation + storage"]
+  php -. "writes" .-> store[("/private/messages.jsonl<br/>(.htaccess: deny all)")]

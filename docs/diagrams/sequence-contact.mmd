@@ -1,0 +1,31 @@
+%% Sequence diagram — visitor switches language and sends a message (US-01, US-09)
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (static page + main.js)
+  participant H as InfinityFree host (Apache + PHP)
+  participant P as contact.php
+  participant S as private/messages.jsonl
+
+  V->>B: open /en/contact.html
+  B->>H: GET /en/contact.html (HTTPS)
+  H-->>B: static HTML (lang="en")
+  V->>B: choose "Қазақша"
+  B->>B: save choice in localStorage
+  B->>H: GET /kk/contact.html
+  H-->>B: same page in Kazakh (lang="kk")
+  V->>B: fill form, press "Хабарлама жіберу"
+  B->>B: client validation (name, email, message)
+  alt invalid
+    B-->>V: localized error next to the field
+  else valid
+    B->>P: POST fetch (name, email, message, lang, website=honeypot)
+    P->>P: same-origin check, honeypot, validate, rate limit (60 s)
+    alt rejected
+      P-->>B: 4xx {"ok":false,"code":"..."}
+      B-->>V: localized error message
+    else accepted
+      P->>S: append JSON line (no IP stored)
+      P-->>B: 200 {"ok":true}
+      B-->>V: localized success message
+    end
+  end

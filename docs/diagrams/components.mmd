@@ -1,0 +1,26 @@
+%% Component diagram — build time (my PC / CI) and run time (InfinityFree)
+flowchart LR
+  subgraph buildtime["Build time (Node.js, no dependencies)"]
+    content["src/content/{kk,ru,en}.json<br/>all text, titles, messages"]
+    tpl["src/templates/*.js<br/>layout + 6 page renderers"]
+    build["scripts/build.mjs<br/>render × 3 languages"]
+    tests["tests/*.test.mjs<br/>node:test"]
+    content --> build
+    tpl --> build
+    build --> dist
+    dist --> tests
+  end
+  subgraph dist["dist/ (release uploaded to htdocs)"]
+    pages["{kk,ru,en}/*.html<br/>static pages"]
+    assets["assets/css/site.css<br/>assets/js/main.js"]
+    php["contact.php"]
+    priv["private/.htaccess (deny)"]
+    root["index.html + .htaccess<br/>(HTTPS redirect, headers, 404)"]
+  end
+  subgraph runtime["Run time (InfinityFree: Apache + PHP 8)"]
+    apache["Apache"] --> pages
+    apache --> assets
+    apache --> php
+    php --> store[("private/messages.jsonl")]
+  end
+  dist -- "upload via File Manager / FTP" --> runtime
