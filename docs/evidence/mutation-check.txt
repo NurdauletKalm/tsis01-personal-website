@@ -1,0 +1,7 @@
+# Mutation check: break the site on purpose, confirm the tests fail (2026-12-05T20:00:48+05:00)
+privacy: ℹ pass 40 ℹ fail 2 
+i18n: ℹ pass 41 ℹ fail 1 
+lang-attr: ℹ pass 41 ℹ fail 1 
+ext-link-rel: ℹ pass 41 ℹ fail 1 
+htaccess-https: ℹ pass 41 ℹ fail 1 
+php-limit: ℹ pass 41 ℹ fail 1 

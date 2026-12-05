@@ -1,0 +1,78 @@
+{
+  "base": "http://127.0.0.1:8090",
+  "date": "2026-12-05T15:01:19.277Z",
+  "results": [
+    {
+      "id": "TC-02",
+      "name": "AC-01 language switch opens the same page (18 pages x 2 targets)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-03",
+      "name": "AC-02 navigation links stay in the current language",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-12",
+      "name": "NFR-01/AC-08 no horizontal scroll at 320–1920 px (105 checks)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-19",
+      "name": "AC-09 mobile menu opens/closes (aria-expanded, Esc) and language switch reachable",
+      "pass": true,
+      "detail": "button:true hiddenBefore:true open:true links:true afterEsc:false lang:true"
+    },
+    {
+      "id": "TC-13a",
+      "name": "AC-10 skip link is first, visible focus, moves focus to <main>",
+      "pass": true,
+      "detail": "{\"href\":\"#main\",\"text\":\"Перейти к основному содержанию\",\"outline\":\"solid\",\"afterSkip\":\"main\"}"
+    },
+    {
+      "id": "TC-13b",
+      "name": "AC-10 header controls reachable with Tab in logical order",
+      "pass": true,
+      "detail": "Skip to main content > NK\n        Nurdaulet > KKҚазақша > RUРусский > ENEnglish > Home > Education > Projects > Activities > Plans > Contact > See my projects > Source code (opens i > Privacy"
+    },
+    {
+      "id": "TC-08",
+      "name": "AC-15 empty form -> localized error (kk), no request sent",
+      "pass": true,
+      "detail": "status=\"Атыңызды енгізіңіз (2–60 таңба).\" posted=false"
+    },
+    {
+      "id": "TC-08b",
+      "name": "AC-15 invalid email -> localized email error (kk)",
+      "pass": true,
+      "detail": "status=\"Дұрыс email мекенжайын енгізіңіз.\""
+    },
+    {
+      "id": "TC-11",
+      "name": "FR-12 unknown URL returns 404 page with a link home",
+      "pass": true,
+      "detail": "status 404 lang=ru"
+    },
+    {
+      "id": "TC-18",
+      "name": "NFR-08 without JS: menu links visible, language links present, form posts to /contact.php",
+      "pass": true,
+      "detail": "nav:true lang:3 post /contact.php"
+    },
+    {
+      "id": "TC-20",
+      "name": "Root / redirects to the browser language (ru-RU -> /ru/)",
+      "pass": true,
+      "detail": "http://127.0.0.1:8090/ru/index.html"
+    },
+    {
+      "id": "TC-21",
+      "name": "No JavaScript errors and no failed requests (except the intentional 404 test)",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
