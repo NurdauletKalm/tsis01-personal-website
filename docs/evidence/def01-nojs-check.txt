@@ -1,0 +1,2 @@
+JS off: visible blocks = ["status-tooFast: Келесі хабарламаны жібермес бұрын бір минут күтіңіз."] | live region = "-"
+JS on : visible blocks = [] | live region = "Келесі хабарламаны жібермес бұрын бір минут күтіңіз."

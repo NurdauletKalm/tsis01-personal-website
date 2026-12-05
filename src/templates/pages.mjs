@@ -117,11 +117,21 @@ export function contact(t, lang) {
   const msgAttrs = Object.entries(c.messages)
     .map(([k, v]) => `data-msg-${k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())}="${esc(v)}"`)
     .join('\n        ');
+  // No-JS result of a POST (NFR-08): contact.php redirects to #status-<code>; CSS shows the block via :target.
+  const results = Object.entries(c.messages)
+    .filter(([k]) => k !== 'offline')
+    .map(([k, v]) => {
+      const code = k === 'success' ? 'ok' : k;
+      const state = code === 'ok' ? 'success' : 'error';
+      return `      <p id="status-${code}" class="form-status form-result" data-state="${state}" role="status" tabindex="-1">${esc(v)}</p>`;
+    })
+    .join('\n');
   return `    <h1>${esc(c.title)}</h1>
     <p class="lead">${esc(c.intro)}</p>
     <p>${extLink(t, GITHUB_PROFILE, c.githubLabel, 'button button-secondary')}</p>
     <section class="card" aria-labelledby="form-title">
       <h2 id="form-title" class="visually-hidden">${esc(c.title)}</h2>
+${results}
       <form id="form" class="contact-form" method="post" action="/contact.php"
         data-sending="${esc(f.sending)}"
         ${msgAttrs}>
@@ -159,7 +169,7 @@ ${list(c.privacy, (x) => `        <li>${esc(x)}</li>`)}
 }
 
 export function notFound(t, lang) {
-  return `    <h1>${esc(t.meta.pages.notFound.title)}</h1>
+  return `    <h1>${esc(t.ui.notFoundHeading)}</h1>
     <p class="lead">${esc(t.ui.notFoundText)}</p>
     <p><a class="button" href="/${lang}/index.html">${esc(t.ui.backHome)}</a></p>`;
 }

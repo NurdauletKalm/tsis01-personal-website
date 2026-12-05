@@ -26,7 +26,8 @@ function respond(string $code, int $httpStatus = 200): void
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $code === 'ok', 'code' => $code]);
     } else {
-        header('Location: /' . $lang . '/contact.html?status=' . rawurlencode($code) . '#form', true, 303);
+        // ?status= is read by main.js; #status-<code> reveals the matching message via CSS :target without JS.
+        header('Location: /' . $lang . '/contact.html?status=' . rawurlencode($code) . '#status-' . rawurlencode($code), true, 303);
     }
     exit;
 }

@@ -438,6 +438,20 @@ textarea {
   color: var(--error);
 }
 
+/* No-JS result after a POST redirect to #status-<code> (NFR-08). With JS, main.js shows it instead. */
+.form-result {
+  display: none;
+  margin: 0 0 1rem;
+}
+
+.form-result:target {
+  display: block;
+}
+
+.js .form-result:target {
+  display: none;
+}
+
 /* Honeypot: hidden from humans and from assistive technology */
 .hp {
   position: absolute;
