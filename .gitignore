@@ -3,7 +3,8 @@ dist/
 *.log
 .env
 .env.*
-private/
+**/private/*
+!public/private/.htaccess
 .claude/
 .vscode/
 Thumbs.db

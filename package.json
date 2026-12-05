@@ -1,0 +1,16 @@
+{
+  "name": "tsis01-personal-website",
+  "version": "1.0.0",
+  "description": "Trilingual (KK/RU/EN) static personal website with a small PHP contact handler.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test tests/",
+    "serve": "node scripts/serve.mjs"
+  }
+}

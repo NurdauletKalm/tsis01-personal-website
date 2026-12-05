@@ -1,0 +1,55 @@
+# Personal website — Nurdaulet Kalmurzayev (KBTU TSIS #01)
+
+A trilingual (Kazakh / Russian / English) personal website for a KBTU Software Engineering assignment.
+It is a static site generated at build time from JSON content, plus one small PHP contact handler.
+
+- Live site: `https://<subdomain>.infinityfreeapp.com` (placeholder until deployment)
+- Requirements: [`docs/01-requirements.md`](docs/01-requirements.md) · Design: [`docs/03-design.md`](docs/03-design.md)
+- Instructions for AI coding agents: [`AGENTS.md`](AGENTS.md)
+
+## Structure
+
+```
+src/content/{kk,ru,en}.json   all visible text (identical keys in every language)
+src/templates/layout.mjs      <head>, header, navigation, language switch, footer
+src/templates/pages.mjs       one render function per page (returns the <main> content)
+src/assets/css/site.css       the only stylesheet (mobile-first, light/dark)
+src/assets/js/main.js         progressive enhancement: menu, language memory, form via fetch
+src/assets/js/redirect.js     root redirect to the saved / browser language
+src/assets/favicon.svg        "NK" monogram
+public/                       copied as-is to dist/: index.html, contact.php, .htaccess, private/.htaccess
+scripts/build.mjs             generator → dist/{kk,ru,en}/{index,education,projects,activities,plans,contact,404}.html
+scripts/serve.mjs             local static preview of dist/
+tests/                        automated tests (node:test)
+docs/, ai-evidence/           assignment documentation and AI prompts/responses
+```
+
+## Commands
+
+Node.js 20 or newer is required. There are no dependencies, so `npm install` is not needed.
+
+| Command | What it does |
+|---|---|
+| `npm run build` (or `node scripts/build.mjs`) | cleans and regenerates `dist/` |
+| `npm test` | builds, then runs `node --test tests/` |
+| `npm run serve` | serves `dist/` at http://127.0.0.1:8090 (static only — PHP is not executed locally) |
+
+## Deployment to InfinityFree
+
+1. Create a free InfinityFree account and hosting account with a free subdomain (`<subdomain>.infinityfreeapp.com`).
+2. In the control panel, install the free SSL certificate for the subdomain and wait until it is active.
+3. Run `npm run build` locally.
+4. Upload the **contents** of `dist/` (including the hidden `.htaccess` files and the `private/` folder) into
+   `htdocs/` with the file manager or an FTP client.
+5. Open `http://<subdomain>.infinityfreeapp.com/` and check that it redirects to HTTPS and then to a language.
+6. Send a test message from the contact form and check that `htdocs/private/messages.jsonl` was created and that
+   `https://<subdomain>.infinityfreeapp.com/private/messages.jsonl` returns 403.
+7. Read messages in the file manager and delete them after replying (see the privacy statement).
+
+Never upload or commit `private/` data, credentials or `.env` files.
+
+## Licenses
+
+- Code (templates, CSS, JavaScript, PHP, scripts, tests): MIT — see [`LICENSE`](LICENSE).
+- Content (texts in `src/content/`): © 2026 Nurdaulet Kalmurzayev.
+- No third-party CSS, JavaScript, images or fonts are shipped; system fonts are used.
