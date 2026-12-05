@@ -85,15 +85,15 @@ export function layout({ t, lang, page, body, langNames = {} }) {
         <span class="monogram" aria-hidden="true">NK</span>
         <span class="brand-name">${esc(t.meta.siteName)}</span>
       </a>
-      <nav class="lang-switch" aria-label="${esc(t.ui.language)}">
-        <ul>
-          ${switcher}
-        </ul>
-      </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="${esc(t.ui.menu)}" data-label-close="${esc(t.ui.close)}" hidden>${esc(t.ui.menu)}</button>
       <nav id="site-nav" class="site-nav" aria-label="${esc(t.ui.mainNav)}">
         <ul>
           ${nav}
+        </ul>
+      </nav>
+      <nav class="lang-switch" aria-label="${esc(t.ui.language)}">
+        <ul>
+          ${switcher}
         </ul>
       </nav>
     </div>

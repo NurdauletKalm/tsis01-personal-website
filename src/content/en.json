@@ -4,16 +4,44 @@
     "langName": "English",
     "siteName": "Nurdaulet Kalmurzayev",
     "pages": {
-      "home": { "title": "Nurdaulet Kalmurzayev — Information Systems student at KBTU", "description": "Personal website of Nurdaulet Kalmurzayev, a third-year Information Systems student at Kazakh-British Technical University in Almaty." },
-      "education": { "title": "Education — Nurdaulet Kalmurzayev", "description": "Studies at KBTU (Information Systems), previous school and completed subjects." },
-      "projects": { "title": "Projects — Nurdaulet Kalmurzayev", "description": "University software projects with public source code." },
-      "activities": { "title": "Activities and interests — Nurdaulet Kalmurzayev", "description": "Experience, achievements, extracurricular activities and hobbies." },
-      "plans": { "title": "Future plans — Nurdaulet Kalmurzayev", "description": "Study and career plans: software development and DevOps." },
-      "contact": { "title": "Contact — Nurdaulet Kalmurzayev", "description": "Contact form, professional links and privacy statement." },
-      "notFound": { "title": "Page not found — Nurdaulet Kalmurzayev", "description": "The requested page does not exist." }
+      "home": {
+        "title": "Nurdaulet Kalmurzayev — Information Systems student at KBTU",
+        "description": "Personal website of Nurdaulet Kalmurzayev, a third-year Information Systems student at Kazakh-British Technical University in Almaty."
+      },
+      "education": {
+        "title": "Education — Nurdaulet Kalmurzayev",
+        "description": "Studies at KBTU (Information Systems), previous school and completed subjects."
+      },
+      "projects": {
+        "title": "Projects — Nurdaulet Kalmurzayev",
+        "description": "University software projects with public source code."
+      },
+      "activities": {
+        "title": "Activities and interests — Nurdaulet Kalmurzayev",
+        "description": "Experience, achievements, extracurricular activities and hobbies."
+      },
+      "plans": {
+        "title": "Future plans — Nurdaulet Kalmurzayev",
+        "description": "Study and career plans: software development and DevOps."
+      },
+      "contact": {
+        "title": "Contact — Nurdaulet Kalmurzayev",
+        "description": "Contact form, professional links and privacy statement."
+      },
+      "notFound": {
+        "title": "Page not found — Nurdaulet Kalmurzayev",
+        "description": "The requested page does not exist."
+      }
     }
   },
-  "nav": { "home": "Home", "education": "Education", "projects": "Projects", "activities": "Activities", "plans": "Plans", "contact": "Contact" },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
   "ui": {
     "skip": "Skip to main content",
     "menu": "Menu",
@@ -43,37 +71,98 @@
   },
   "education": {
     "title": "Education",
-    "kbtu": { "name": "Kazakh-British Technical University (KBTU)", "degree": "Bachelor's programme in Information Systems", "years": "2024 – 2028 (expected)", "detail": "Third-year student. The programme combines programming, mathematics, databases, networks and software engineering." },
-    "school": { "name": "Secondary school, Almaty", "years": "2017 – 2024", "detail": "I finished school in Almaty, my home city." },
+    "kbtu": {
+      "name": "Kazakh-British Technical University (KBTU)",
+      "degree": "Bachelor's programme in Information Systems",
+      "years": "2024 – 2028 (expected)",
+      "detail": "Third-year student. The programme combines programming, mathematics, databases, networks and software engineering."
+    },
+    "school": {
+      "name": "Secondary school, Almaty",
+      "years": "2017 – 2024",
+      "detail": "I finished school in Almaty, my home city."
+    },
     "subjectsTitle": "Selected completed and current subjects",
     "subjectsNote": "Descriptions are short summaries written by me. Grades are not published.",
     "subjects": [
-      { "name": "Programming Principles 1", "desc": "Fundamentals of programming: variables, control flow, functions and basic data structures." },
-      { "name": "Calculus II", "desc": "Integration techniques, sequences and series, and their applications." },
-      { "name": "Discrete Structures", "desc": "Logic, sets, relations, combinatorics and graphs for computer science." },
-      { "name": "Theoretical Mechanics", "desc": "Statics, kinematics and dynamics of particles and rigid bodies." },
-      { "name": "Computer networks (Cisco labs)", "desc": "Routing, switching and IP addressing practised in Cisco Packet Tracer." },
-      { "name": "Software Engineering", "desc": "Requirements, testing, code review, security, low-code comparison and team workflow with Git." }
+      {
+        "name": "Programming Principles 1",
+        "desc": "Fundamentals of programming: variables, control flow, functions and basic data structures."
+      },
+      {
+        "name": "Calculus II",
+        "desc": "Integration techniques, sequences and series, and their applications."
+      },
+      {
+        "name": "Discrete Structures",
+        "desc": "Logic, sets, relations, combinatorics and graphs for computer science."
+      },
+      {
+        "name": "Theoretical Mechanics",
+        "desc": "Statics, kinematics and dynamics of particles and rigid bodies."
+      },
+      {
+        "name": "Computer networks (Cisco labs)",
+        "desc": "Routing, switching and IP addressing practised in Cisco Packet Tracer."
+      },
+      {
+        "name": "Software Engineering",
+        "desc": "Requirements, testing, code review, security, low-code comparison and team workflow with Git."
+      }
     ]
   },
   "projects": {
     "title": "Projects",
     "intro": "Selected course projects. All of them use fictional data, and their source code is public on GitHub.",
     "items": [
-      { "name": "Smart Campus Room Availability Checker", "desc": "React and TypeScript app that checks whether a fictional campus room is free. Built twice — in code and in the Appsmith low-code platform — and compared with tests.", "tags": "React · TypeScript · Vitest", "url": "https://github.com/NurdauletKalm/smart-campus-room-checker-p12" },
-      { "name": "Student Event Registration Checker", "desc": "Vanilla JavaScript app for registering seats at fictional events, with an AI-assisted code review, security checks and fixes covered by regression tests.", "tags": "JavaScript · node:test · GitHub Actions", "url": "https://github.com/NurdauletKalm/event-registration-checker-a06" },
-      { "name": "Team workflow practice", "desc": "Issues, a feature branch, a reviewed pull request and a protected main branch for a small validation change.", "tags": "Git · GitHub · CI", "url": "https://github.com/NurdauletKalm/smart-campus-team-workflow" }
+      {
+        "name": "Smart Campus Room Availability Checker",
+        "desc": "React and TypeScript app that checks whether a fictional campus room is free. Built twice — in code and in the Appsmith low-code platform — and compared with tests.",
+        "tags": "React · TypeScript · Vitest",
+        "url": "https://github.com/NurdauletKalm/smart-campus-room-checker-p12"
+      },
+      {
+        "name": "Student Event Registration Checker",
+        "desc": "Vanilla JavaScript app for registering seats at fictional events, with an AI-assisted code review, security checks and fixes covered by regression tests.",
+        "tags": "JavaScript · node:test · GitHub Actions",
+        "url": "https://github.com/NurdauletKalm/event-registration-checker-a06"
+      },
+      {
+        "name": "Team workflow practice",
+        "desc": "Issues, a feature branch, a reviewed pull request and a protected main branch for a small validation change.",
+        "tags": "Git · GitHub · CI",
+        "url": "https://github.com/NurdauletKalm/smart-campus-team-workflow"
+      }
     ],
     "skillsTitle": "Skills",
-    "skills": ["Python", "Django (MVT)", "HTML5 & CSS3", "JavaScript", "SQL (basic)", "Figma", "Cisco networking", "Git & GitHub"],
+    "skills": [
+      "Python",
+      "Django (MVT)",
+      "HTML5 & CSS3",
+      "JavaScript",
+      "SQL (basic)",
+      "Figma",
+      "Cisco networking",
+      "Git & GitHub"
+    ],
     "viewCode": "View source code"
   },
   "activities": {
     "title": "Activities and interests",
     "experienceTitle": "Experience",
     "experience": [
-      { "role": "Work and Travel USA — server", "place": "Landry's Seafood, Galveston, Texas", "years": "May – September 2025", "desc": "Daily work in an English-speaking team with international guests during peak hours." },
-      { "role": "Sales manager (summer job)", "place": "Car dealership, Almaty", "years": "June – August 2026", "desc": "Talking with customers and helping them choose a car." }
+      {
+        "role": "Work and Travel USA — server",
+        "place": "Landry's Seafood, Galveston, Texas",
+        "years": "May – September 2025",
+        "desc": "Daily work in an English-speaking team with international guests during peak hours."
+      },
+      {
+        "role": "Sales manager (summer job)",
+        "place": "Car dealership, Almaty",
+        "years": "June – August 2026",
+        "desc": "Talking with customers and helping them choose a car."
+      }
     ],
     "achievementsTitle": "Achievements",
     "achievements": [
@@ -83,20 +172,44 @@
     ],
     "hobbiesTitle": "Hobbies",
     "hobbies": [
-      { "name": "Football", "desc": "Playing with friends whenever I can." },
-      { "name": "Swimming", "desc": "My favourite way to stay active." },
-      { "name": "Music", "desc": "Listening to music every day." },
-      { "name": "Travelling", "desc": "Meeting people from other countries and learning about their cultures." }
+      {
+        "name": "Football",
+        "desc": "Playing with friends whenever I can."
+      },
+      {
+        "name": "Swimming",
+        "desc": "My favourite way to stay active."
+      },
+      {
+        "name": "Music",
+        "desc": "Listening to music every day."
+      },
+      {
+        "name": "Travelling",
+        "desc": "Meeting people from other countries and learning about their cultures."
+      }
     ]
   },
   "plans": {
     "title": "Future plans",
     "intro": "My goal is to become a software developer and DevOps engineer.",
     "items": [
-      { "name": "Finish my degree", "desc": "Complete the Information Systems programme at KBTU in 2028." },
-      { "name": "Grow in DevOps", "desc": "Practise CI/CD, containers, Linux and cloud deployment on real tasks." },
-      { "name": "Build backend experience", "desc": "Write and deploy more Python and Django applications with tests." },
-      { "name": "Keep learning", "desc": "Work on hard concepts and use English in an international environment." }
+      {
+        "name": "Finish my degree",
+        "desc": "Complete the Information Systems programme at KBTU in 2028."
+      },
+      {
+        "name": "Grow in DevOps",
+        "desc": "Practise CI/CD, containers, Linux and cloud deployment on real tasks."
+      },
+      {
+        "name": "Build backend experience",
+        "desc": "Write and deploy more Python and Django applications with tests."
+      },
+      {
+        "name": "Keep learning",
+        "desc": "Work on hard concepts and use English in an international environment."
+      }
     ]
   },
   "contact": {
@@ -124,6 +237,7 @@
     "privacyTitle": "Privacy statement",
     "privacy": [
       "This site does not use cookies, analytics or trackers.",
+      "Your language choice is remembered in your browser (localStorage, not a cookie). To limit spam, a one-way hash of your IP address is kept on the server for 60 seconds after you send a message.",
       "Messages from the contact form are stored on the hosting server only so that I can reply, and I delete them after replying.",
       "I do not publish my phone number, home address, date of birth or grades.",
       "If you want your message deleted, say so in a new message."

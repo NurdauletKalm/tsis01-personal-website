@@ -2,8 +2,12 @@
 // Contact form handler (FR-11, NFR-05, NFR-08). PHP 8. Never echoes user input.
 declare(strict_types=1);
 
+// Review R5: never show PHP errors or paths to visitors.
+ini_set('display_errors', '0');
+
 const LANGS = ['kk', 'ru', 'en'];
 const RATE_LIMIT_SECONDS = 60;
+const MAX_STORE_BYTES = 1000000; // Review R1: cap messages.jsonl at ~1 MB so the free-host quota cannot be filled.
 
 $privateDir = __DIR__ . '/private';
 $rateDir = $privateDir . '/ratelimit';
@@ -30,6 +34,19 @@ function respond(string $code, int $httpStatus = 200): void
         header('Location: /' . $lang . '/contact.html?status=' . rawurlencode($code) . '#status-' . rawurlencode($code), true, 303);
     }
     exit;
+}
+
+set_exception_handler(static function (): void { respond('serverError', 500); });
+
+/** Review R5/R9: accept only plain strings; trim Unicode whitespace (incl. NBSP) like the client does. */
+function field(string $key): string
+{
+    $v = $_POST[$key] ?? '';
+    if (!is_string($v)) {
+        return '';
+    }
+    $t = preg_replace('/^[\s\x{00A0}\x{2000}-\x{200B}\x{3000}]+|[\s\x{00A0}\x{2000}-\x{200B}\x{3000}]+$/u', '', $v);
+    return $t === null ? '' : $t;
 }
 
 function text_length(string $s): int
@@ -69,14 +86,14 @@ if ($host === '' || $sourceHost === '' || !hash_equals($host, $sourceHost)) {
 }
 
 // 3. Honeypot: real visitors never fill the hidden "website" field.
-if (trim((string)($_POST['website'] ?? '')) !== '') {
+if (field('website') !== '') {
     respond('serverError', 400);
 }
 
 // 4. Trim and validate.
-$name = trim((string)($_POST['name'] ?? ''));
-$email = trim((string)($_POST['email'] ?? ''));
-$message = trim((string)($_POST['message'] ?? ''));
+$name = field('name');
+$email = field('email');
+$message = field('message');
 
 $nameLen = text_length($name);
 if ($nameLen < 2 || $nameLen > 60) {
@@ -109,9 +126,32 @@ if ($salt === '') {
 $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 $rateFile = $rateDir . '/' . hash('sha256', $ip . $salt);
 $now = time();
-$last = is_file($rateFile) ? (int)@file_get_contents($rateFile) : 0;
+
+// Review R1: delete rate-limit entries older than the window, so no IP hash is kept longer than 60 s.
+foreach ((array)@glob($rateDir . '/*') as $old) {
+    if (is_string($old) && @filemtime($old) !== false && @filemtime($old) < $now - RATE_LIMIT_SECONDS) {
+        @unlink($old);
+    }
+}
+
+// Review R2: read-check-write under an exclusive lock, so parallel requests cannot all pass.
+$rate = @fopen($rateFile, 'c+');
+if ($rate === false || !flock($rate, LOCK_EX)) {
+    respond('serverError', 500);
+}
+$last = (int)stream_get_contents($rate);
 if ($last > 0 && ($now - $last) < RATE_LIMIT_SECONDS) {
+    flock($rate, LOCK_UN);
+    fclose($rate);
     respond('tooFast', 429);
+}
+
+// Review R1: refuse new messages when the store is full (the owner reads and clears it).
+clearstatcache(true, $messagesFile);
+if (is_file($messagesFile) && (int)@filesize($messagesFile) > MAX_STORE_BYTES) {
+    flock($rate, LOCK_UN);
+    fclose($rate);
+    respond('serverError', 503);
 }
 
 // 7. Store the message as one JSON line (no IP address).
@@ -124,8 +164,15 @@ $record = json_encode([
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
 
 if ($record === false || @file_put_contents($messagesFile, $record . "\n", FILE_APPEND | LOCK_EX) === false) {
+    flock($rate, LOCK_UN);
+    fclose($rate);
     respond('serverError', 500);
 }
-@file_put_contents($rateFile, (string)$now, LOCK_EX);
+ftruncate($rate, 0);
+rewind($rate);
+fwrite($rate, (string)$now);
+fflush($rate);
+flock($rate, LOCK_UN);
+fclose($rate);
 
 respond('ok', 200);

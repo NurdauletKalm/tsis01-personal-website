@@ -19,8 +19,9 @@ test('NFR-05/AC-16 contact.php accepts POST only (405 otherwise)', () => {
 });
 
 test('NFR-05/AC-16 contact.php rejects a filled honeypot field named "website"', () => {
-  assert.match(code, /\$_POST\['website'\]/, 'honeypot field "website" not read');
-  assert.match(code, /if\s*\(\s*trim\(\s*\(string\)\s*\(\s*\$_POST\['website'\][^)]*\)\s*\)\s*!==\s*''\s*\)\s*\{\s*respond\(/, 'filled honeypot does not lead to a rejection');
+  // Accepts direct $_POST access or the field('website') helper introduced after review R5/R9.
+  assert.match(code, /\$_POST\['website'\]|field\('website'\)/, 'honeypot field "website" not read');
+  assert.match(code, /if\s*\(\s*(?:trim\(\s*\(string\)\s*\(\s*\$_POST\['website'\][^)]*\)\s*\)|field\('website'\))\s*!==\s*''\s*\)\s*\{\s*respond\(/, 'filled honeypot does not lead to a rejection');
 });
 
 test('FR-11/AC-15 contact.php validates name 2–60, email via filter_var, message 10–2000', () => {
@@ -64,7 +65,8 @@ test('FR-11 the HTML form uses the same field names and maxlengths as contact.ph
     );
     for (const name of ['lang', 'name', 'email', 'message', 'website']) {
       assert.ok(controls[name], `${lang}: no field named "${name}"`);
-      assert.match(code, new RegExp(`\\$_POST\\['${name}'\\]`), `contact.php does not read "${name}"`);
+      // lang is read directly; the other fields go through field() after review R5/R9.
+      assert.match(code, new RegExp(`\\$_POST\\['${name}'\\]|field\\('${name}'\\)`), `contact.php does not read "${name}"`);
     }
     assert.equal(attr(controls.name, 'minlength'), '2', `${lang}: name minlength`);
     assert.equal(attr(controls.name, 'maxlength'), '60', `${lang}: name maxlength`);

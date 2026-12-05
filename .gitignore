@@ -9,3 +9,5 @@ dist/
 .vscode/
 Thumbs.db
 .DS_Store
+tests/private-values.local.json
+*.local.json

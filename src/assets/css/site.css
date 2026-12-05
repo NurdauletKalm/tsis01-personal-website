@@ -522,16 +522,18 @@ textarea {
     display: none;
   }
 
+  /* Review R7: on desktop the DOM order (brand, nav, language switch) is also the visual and focus order. */
   .site-nav,
   .js .site-nav[data-collapsed="true"] {
     display: block;
     flex-basis: auto;
-    order: 2;
+    order: 0;
     margin: 0 auto;
   }
 
-  .lang-switch {
-    order: 3;
+  .lang-switch,
+  .menu-toggle {
+    order: 0;
   }
 
   .site-nav ul {
@@ -561,4 +563,12 @@ textarea {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Review R7 (mobile): keep the language switch in the top bar next to the menu button;
+   the main navigation wraps to its own full-width row below. */
+@media (max-width: 759.98px) {
+  .menu-toggle { order: 1; }
+  .lang-switch { order: 2; }
+  .site-nav { order: 3; }
 }

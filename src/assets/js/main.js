@@ -103,16 +103,24 @@ function initForm() {
       setFieldError(input, ok ? null : code);
       if (!ok) errors.push({ input, code });
     };
-    check(fields.name, 'nameRequired', name.length >= 2 && name.length <= 60);
+    // Review R9: count Unicode code points like PHP mb_strlen (the server stays authoritative).
+    const len = (s) => [...s].length;
+    check(fields.name, 'nameRequired', len(name) >= 2 && len(name) <= 60);
     check(fields.email, 'emailInvalid', email.length <= 254 && EMAIL_RE.test(email));
-    check(fields.message, 'messageLength', text.length >= 10 && text.length <= 2000);
+    check(fields.message, 'messageLength', len(text) >= 10 && len(text) <= 2000);
     return errors;
   };
 
   // Show the result of a no-JS / redirected submission (?status=code#form).
   const params = new URLSearchParams(window.location.search);
   const initial = params.get('status');
-  if (initial && CODE_TO_KEY[initial]) showStatus(initial);
+  if (initial && CODE_TO_KEY[initial]) {
+    showStatus(initial);
+    // Review R8: move focus to the result so screen readers announce it and it is visible on small screens.
+    status.setAttribute('tabindex', '-1');
+    status.focus();
+    status.scrollIntoView({ block: 'center' });
+  }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
