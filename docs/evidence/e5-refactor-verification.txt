@@ -1,0 +1,11 @@
+# E5 verification with my own pre-refactor snapshot (2026-12-05T20:07:30+05:00)
+diff -r: no differences
+SHA-256 manifests identical (29 files)
+ docs/evidence/timing-log.txt |   1 +
+ scripts/build.mjs            |  31 +++--
+ src/templates/layout.mjs     |  38 +++--
+ src/templates/pages.mjs      | 320 ++++++++++++++++++++++++-------------------
+ 4 files changed, 226 insertions(+), 164 deletions(-)
+ℹ tests 47
+ℹ pass 47
+ℹ fail 0

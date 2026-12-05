@@ -8,6 +8,7 @@ import { renderers } from '../src/templates/pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+const PAGE_NAMES = Object.keys(PAGES);
 
 async function exists(p) {
   try {
@@ -18,24 +19,25 @@ async function exists(p) {
   }
 }
 
-async function main() {
-  const started = Date.now();
-  await rm(dist, { recursive: true, force: true });
-  await mkdir(dist, { recursive: true });
-
+/** Parsed src/content/<lang>.json for every language. */
+async function loadContent() {
   const content = {};
   for (const lang of LANGS) {
     const file = join(root, 'src', 'content', `${lang}.json`);
     content[lang] = JSON.parse(await readFile(file, 'utf8'));
   }
-  const langNames = Object.fromEntries(LANGS.map((l) => [l, content[l].meta.langName]));
+  return content;
+}
 
+/** Write dist/<lang>/<page>.html for every language and page; returns the number of pages and HTML bytes. */
+async function buildPages(content) {
+  const langNames = Object.fromEntries(LANGS.map((l) => [l, content[l].meta.langName]));
   let pages = 0;
   let bytes = 0;
   for (const lang of LANGS) {
     const t = content[lang];
     await mkdir(join(dist, lang), { recursive: true });
-    for (const page of Object.keys(PAGES)) {
+    for (const page of PAGE_NAMES) {
       const render = renderers[page];
       if (!render) throw new Error(`No renderer for page "${page}"`);
       const html = layout({ t, lang, page, body: render(t, lang), langNames });
@@ -44,14 +46,27 @@ async function main() {
       bytes += Buffer.byteLength(html);
     }
   }
+  return { pages, bytes };
+}
 
+/** Copy src/assets/ to dist/assets/ and public/ to the root of dist/. */
+async function copyStatic() {
   const assets = join(root, 'src', 'assets');
   if (await exists(assets)) await cp(assets, join(dist, 'assets'), { recursive: true });
   const pub = join(root, 'public');
   if (await exists(pub)) await cp(pub, dist, { recursive: true });
+}
+
+async function main() {
+  const started = Date.now();
+  await rm(dist, { recursive: true, force: true });
+  await mkdir(dist, { recursive: true });
+
+  const { pages, bytes } = await buildPages(await loadContent());
+  await copyStatic();
 
   console.log(
-    `Built ${pages} pages (${LANGS.length} languages x ${Object.keys(PAGES).length} pages, ` +
+    `Built ${pages} pages (${LANGS.length} languages x ${PAGE_NAMES.length} pages, ` +
       `${(bytes / 1024).toFixed(1)} KB HTML) + assets + public/ -> dist/ in ${Date.now() - started} ms`,
   );
 }

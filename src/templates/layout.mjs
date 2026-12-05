@@ -2,6 +2,9 @@
 
 export const LANGS = ['kk', 'ru', 'en'];
 
+/** Language used for hreflang="x-default". */
+const DEFAULT_LANG = 'en';
+
 // Page slug -> key used in the content JSON (nav.*, meta.pages.*).
 export const PAGES = {
   index: 'home',
@@ -13,15 +16,23 @@ export const PAGES = {
   404: 'notFound',
 };
 
-export const NAV_PAGES = ['index', 'education', 'projects', 'activities', 'plans', 'contact'];
+/** Every page except the 404 page appears in the main navigation, in PAGES order. */
+const NAV_PAGES = Object.keys(PAGES).filter((p) => p !== '404');
 
-export const SOURCE_URL = 'https://github.com/NurdauletKalm/tsis01-personal-website';
+/** Profile link derived from the repository URLs in the content files (all under this account). */
+export const GITHUB_PROFILE = 'https://github.com/NurdauletKalm';
+const SOURCE_URL = `${GITHUB_PROFILE}/tsis01-personal-website`;
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 /** Escape a value for use in HTML text or a double-quoted attribute. */
 export function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
+}
+
+/** Root-relative URL of a page in a language, e.g. /en/projects.html. */
+export function pageHref(lang, page) {
+  return `/${lang}/${page}.html`;
 }
 
 /** External link that opens in a new tab with an accessible note (FR-06). */
@@ -34,26 +45,23 @@ export function extLink(t, href, text, cls = '') {
  * @param {{ t: object, lang: string, page: string, body: string, langNames?: Record<string,string> }} args
  */
 export function layout({ t, lang, page, body, langNames = {} }) {
-  const key = PAGES[page];
-  const meta = t.meta.pages[key];
-  const file = `${page}.html`;
+  const meta = t.meta.pages[PAGES[page]];
 
   const alternates = LANGS.map(
-    (l) => `<link rel="alternate" hreflang="${l}" href="/${l}/${file}">`,
+    (l) => `<link rel="alternate" hreflang="${l}" href="${pageHref(l, page)}">`,
   ).join('\n    ');
 
   const nav = NAV_PAGES.map((p) => {
     const current = p === page ? ' aria-current="page"' : '';
-    return `<li><a href="/${lang}/${p}.html"${current}>${esc(t.nav[PAGES[p]])}</a></li>`;
+    return `<li><a href="${pageHref(lang, p)}"${current}>${esc(t.nav[PAGES[p]])}</a></li>`;
   }).join('\n          ');
 
+  // Same page in every language; the current language is marked, the others carry data-lang-link.
   const switcher = LANGS.map((l) => {
     const label = esc(l.toUpperCase());
     const title = esc(langNames[l] || l);
-    if (l === lang) {
-      return `<li><a href="/${l}/${file}" hreflang="${l}" lang="${l}" aria-current="true" title="${title}"><span aria-hidden="true">${label}</span><span class="visually-hidden">${title}</span></a></li>`;
-    }
-    return `<li><a href="/${l}/${file}" hreflang="${l}" lang="${l}" data-lang-link="${l}" title="${title}"><span aria-hidden="true">${label}</span><span class="visually-hidden">${title}</span></a></li>`;
+    const state = l === lang ? 'aria-current="true"' : `data-lang-link="${l}"`;
+    return `<li><a href="${pageHref(l, page)}" hreflang="${l}" lang="${l}" ${state} title="${title}"><span aria-hidden="true">${label}</span><span class="visually-hidden">${title}</span></a></li>`;
   }).join('\n          ');
 
   return `<!DOCTYPE html>
@@ -63,9 +71,9 @@ export function layout({ t, lang, page, body, langNames = {} }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${esc(meta.title)}</title>
     <meta name="description" content="${esc(meta.description)}">
-    <link rel="canonical" href="/${lang}/${file}">
+    <link rel="canonical" href="${pageHref(lang, page)}">
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="/en/${file}">
+    <link rel="alternate" hreflang="x-default" href="${pageHref(DEFAULT_LANG, page)}">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/css/site.css">
 </head>
@@ -73,7 +81,7 @@ export function layout({ t, lang, page, body, langNames = {} }) {
   <a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/${lang}/index.html">
+      <a class="brand" href="${pageHref(lang, 'index')}">
         <span class="monogram" aria-hidden="true">NK</span>
         <span class="brand-name">${esc(t.meta.siteName)}</span>
       </a>
@@ -98,7 +106,7 @@ ${body}
       <p>${esc(t.ui.footer)}</p>
       <p class="footer-links">
         ${extLink(t, SOURCE_URL, t.ui.sourceCode)}
-        <a href="/${lang}/contact.html#privacy">${esc(t.ui.privacyLink)}</a>
+        <a href="${pageHref(lang, 'contact')}#privacy">${esc(t.ui.privacyLink)}</a>
       </p>
     </div>
   </footer>
