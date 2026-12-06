@@ -3,7 +3,21 @@
 A trilingual (Kazakh / Russian / English) personal website for a KBTU Software Engineering assignment.
 It is a static site generated at build time from JSON content, plus one small PHP contact handler.
 
-- Live site: `https://<subdomain>.infinityfreeapp.com` (placeholder until deployment)
+- **Live site (HTTPS):** https://nurdauletkalm.github.io/tsis01-personal-website/ (GitHub Pages, deployed by CI after the tests pass)
+- InfinityFree release: pending the owner's sign-in (steps below and in `docs/08-launch.md`)
+
+## Documents (submission evidence)
+
+| Task | File |
+|---|---|
+| T1 Requirements, backlog, checkpoints | `docs/01-requirements.md` |
+| T2 Content inventory, privacy, ethics | `docs/02-content-privacy.md` |
+| T3 Design, sitemap, wireframes, UML (Mermaid sources in `docs/diagrams/`) | `docs/03-design.md` |
+| T4 Implementation: first AI output = tag `v0.1-first-ai-output` | `ai-evidence/E2-*` |
+| T6 Testing, traceability, defects, security | `docs/06-testing.md`, `docs/evidence/` |
+| T7 AI workflow and agentic review | `docs/07-ai-workflow.md`, `ai-evidence/E1…E6` |
+| T8 Launch and reflection | `docs/08-launch.md` |
+| Manual user-test checklist | `docs/user-test-checklist.md` |
 - Requirements: [`docs/01-requirements.md`](docs/01-requirements.md) · Design: [`docs/03-design.md`](docs/03-design.md)
 - Instructions for AI coding agents: [`AGENTS.md`](AGENTS.md)
 
@@ -36,6 +50,7 @@ Node.js 20 or newer is required. There are no dependencies, so `npm install` is 
 
 ## Deployment to InfinityFree
 
+1. Build with the public address: `SITE_URL=https://<subdomain>.infinityfreeapp.com node scripts/build.mjs`.
 1. Create a free InfinityFree account and hosting account with a free subdomain (`<subdomain>.infinityfreeapp.com`).
 2. In the control panel, install the free SSL certificate for the subdomain and wait until it is active.
 3. Run `npm run build` locally.
