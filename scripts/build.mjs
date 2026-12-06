@@ -57,6 +57,23 @@ async function copyStatic() {
   if (await exists(pub)) await cp(pub, dist, { recursive: true });
 }
 
+/**
+ * GitHub Pages only (set PAGES_BASE, e.g. "/tsis01-personal-website/"): Pages serves dist/404.html for every
+ * missing URL at any depth, so it gets a <base> pointing at the site root. Apache (InfinityFree) uses
+ * ErrorDocument in .htaccess instead, so the file is not generated for that release.
+ */
+async function buildPagesNotFound() {
+  const base = process.env.PAGES_BASE;
+  if (!base) return false;
+  if (!/^\/[\w.-]+\/$/.test(base)) throw new Error(`PAGES_BASE must look like "/repo-name/", got "${base}"`);
+  const en = await readFile(join(dist, 'en', '404.html'), 'utf8');
+  const html = en
+    .replaceAll('"../', '"')
+    .replace('<head>', `<head>\n    <base href="${base}">`);
+  await writeFile(join(dist, '404.html'), html, 'utf8');
+  return true;
+}
+
 async function main() {
   const started = Date.now();
   await rm(dist, { recursive: true, force: true });
@@ -64,6 +81,7 @@ async function main() {
 
   const { pages, bytes } = await buildPages(await loadContent());
   await copyStatic();
+  if (await buildPagesNotFound()) console.log(`GitHub Pages root 404.html generated for base ${process.env.PAGES_BASE}`);
 
   console.log(
     `Built ${pages} pages (${LANGS.length} languages x ${PAGE_NAMES.length} pages, ` +

@@ -23,6 +23,10 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      # Rebuild for the Pages sub-folder: adds the root 404.html that GitHub Pages serves for missing URLs.
+      - run: node scripts/build.mjs
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

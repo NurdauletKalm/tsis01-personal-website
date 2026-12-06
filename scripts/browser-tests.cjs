@@ -35,7 +35,7 @@ const rec = (id, name, pass, detail) => { results.push({ id, name, pass, detail 
   for (const l of LANGS) {
     await p.goto(`${base}/${l}/index.html`);
     const hrefs = await p.$$eval('#site-nav a', (as) => as.map((a) => a.getAttribute('href')));
-    for (const h of hrefs) { const u = new URL(h, p.url()); if (!u.pathname.startsWith(`/${l}/`)) { ok = false; bad.push(`${l}: ${h}`); } }
+    for (const h of hrefs) { const u = new URL(h, p.url()); if (!u.pathname.includes(`/${l}/`)) { // includes(): the site may live in a sub-folder (GitHub Pages) ok = false; bad.push(`${l}: ${h}`); } }
   }
   rec('TC-03', 'AC-02 navigation links stay in the current language', ok, bad.join('; '));
 
