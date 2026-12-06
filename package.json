@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node --test tests/",
+    "test": "node scripts/build.mjs && node --test tests/a11y.test.mjs tests/build.test.mjs tests/contact.test.mjs tests/i18n.test.mjs tests/links.test.mjs tests/privacy.test.mjs tests/review-cp3.test.mjs",
     "serve": "node scripts/serve.mjs"
   }
 }
