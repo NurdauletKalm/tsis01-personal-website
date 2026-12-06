@@ -113,3 +113,7 @@ test('NFR-05 public/private/.htaccess denies all access', () => {
   assert.match(privateHtaccess, /Require\s+all\s+denied/, 'no "Require all denied"');
   assert.match(privateHtaccess, /Deny\s+from\s+all/, 'no Apache 2.2 "Deny from all" fallback');
 });
+
+test('DEF-12 HTML pages are revalidated instead of being cached for 30 days by the host', () => {
+  assert.match(htaccess, /<FilesMatch\s+"\\.html\$">\s*Header\s+set\s+Cache-Control\s+"no-cache"\s*<\/FilesMatch>/, 'no no-cache rule for .html');
+});

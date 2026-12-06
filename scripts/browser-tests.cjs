@@ -99,6 +99,8 @@ const rec = (id, name, pass, detail) => { results.push({ id, name, pass, detail 
 
   // TC-18 / NFR-08: works without JavaScript (nav + language links visible, form posts natively)
   const nojs = await b.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 } });
+  // Free hosts (InfinityFree) put a JavaScript cookie check in front of the site; reuse that cookie like a returning visitor.
+  await nojs.addCookies(await ctx.cookies());
   const q = await nojs.newPage();
   await q.goto(`${base}/en/contact.html`);
   const navNoJs = await q.locator('#site-nav a').last().isVisible();

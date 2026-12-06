@@ -236,7 +236,7 @@
     },
     "privacyTitle": "Privacy statement",
     "privacy": [
-      "This site does not use cookies, analytics or trackers.",
+      "This site does not use analytics or trackers and sets no cookies of its own. The free hosting provider (InfinityFree) checks that visitors use a browser with JavaScript and sets a technical cookie named __test for this check; it is not used for tracking by me.",
       "Your language choice is remembered in your browser (localStorage, not a cookie). To limit spam, a one-way hash of your IP address is kept on the server for 60 seconds after you send a message.",
       "Messages from the contact form are stored on the hosting server only so that I can reply, and I delete them after replying.",
       "I do not publish my phone number, home address, date of birth or grades.",

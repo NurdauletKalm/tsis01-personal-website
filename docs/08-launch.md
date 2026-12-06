@@ -4,32 +4,53 @@
 
 | Item | Value |
 |---|---|
-| Public HTTPS URL (live now) | https://nurdauletkalm.github.io/tsis01-personal-website/ (GitHub Pages, deployed by CI after the tests pass) |
-| InfinityFree release | **Pending:** the InfinityFree account must be created and signed in by me (it cannot be done by the AI tool). The upload package and steps are ready (§2). |
+| Public HTTPS URL | **https://24b031830.freedev.app/** (InfinityFree free hosting, free `freedev.app` subdomain, hosting account `if0_43628332`) |
+| Mirror | https://nurdauletkalm.github.io/tsis01-personal-website/ (GitHub Pages, static, deployed by CI after the tests pass) |
 | Repository | https://github.com/NurdauletKalm/tsis01-personal-website |
 | Release tag | `v1.0` (final commit in `04_Demo.txt`) |
-| Launch date | 6 December 2026 (GitHub Pages) |
-| Screenshots | `docs/screenshots/live_01…live_13` (full-screen captures on my PC) |
-| Checks on the hosted site | 12/12 browser tests in Chrome and in Edge; Lighthouse; HTTPS/UTF-8/language checks (see `06-testing.md`) |
+| Launch date | 6 December 2026 (GitHub Pages in the morning, InfinityFree in the evening) |
+| Screenshots | `docs/screenshots/if_01…if_06` (InfinityFree) and `live_01…live_13` (GitHub Pages), full-screen captures on my PC |
+| Checks on the hosted site | InfinityFree: 21/21 hosted checks (`evidence/infinityfree-hosted-checks.json`) and 12/12 browser tests (`evidence/browser-tests-live-infinityfree.json`). GitHub Pages: 12/12 in Chrome and Edge, Lighthouse. |
+
+### Hosted checks on InfinityFree (6 December 2026)
+
+| Check | Result |
+|---|---|
+| HTTPS; `http://` → `301` to `https://` (the kept `X-Forwarded-Proto` condition caused no redirect loop) | Pass |
+| Security headers: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy | Pass (all present) |
+| Real message sent from the English form → "Thank you! Your message was sent." | Pass (`if_02`) |
+| Second message within 60 s from the Kazakh form → localized "wait a minute" | Pass (`if_03`) |
+| Foreign `Origin` → 403; honeypot filled → rejected; invalid email / short fields → 400 with the right code; `GET /contact.php` → 405 | Pass |
+| `/private/messages.jsonl` and `/private/` → 403 | Pass (`if_04`) |
+| Unknown `/kk/…` URL → 404 page with `lang="kk"`; unknown `/ru/…` → Russian 404 | Pass (`if_05`) |
+| HTML `Cache-Control: no-cache` (DEF-12) | Pass |
+| Privacy statement names the host cookie | Pass (`if_06`) |
 
 ### Hosting limitations
 
-- **GitHub Pages:** static only, so the PHP contact form cannot run there. A submission shows the localized
-  "could not be sent" message. Custom headers (CSP, HSTS) cannot be set, and missing pages show the English 404.
-- **InfinityFree** (once deployed): free plans may show an anti-bot check page on the first visit, which needs
-  JavaScript and sets a cookie. This was flagged in review R12 and will be checked on the host. Outgoing email is
-  restricted, which is why messages are stored in a protected file (design decision D3).
+- **InfinityFree anti-bot check (review R12, confirmed):** the first request gets a small JavaScript page (`aes.js`)
+  that sets a cookie named `__test` and reloads. A first visit with JavaScript disabled therefore sees the host's
+  "This site requires Javascript to work" page. Returning visitors with the cookie can use the site without
+  JavaScript (TC-18). Non-browser clients such as `curl` get an empty reply, so the hosted checks were run in Chrome.
+  The privacy statement now names this cookie in all three languages.
+- **Host caching (DEF-12):** the host adds `Cache-Control: max-age=2592000` (30 days) to every file. I saw this when
+  my updated privacy text did not appear. HTML is now `no-cache`; CSS and JS keep the 30-day default, so a future
+  style change needs a new file name or a hard refresh.
+- **Rate limit per IP (R3):** not tested from two networks; it needs a second visitor on another network.
+- **GitHub Pages mirror:** static only, so the PHP form cannot run there; custom headers cannot be set; missing pages
+  show the English 404.
+- Outgoing email is restricted on the free plan, which is why messages are stored in a protected file (design decision D3).
 
-## 2. InfinityFree deployment steps (release package ready)
+## 2. InfinityFree deployment steps (as done)
 
-1. Sign in at https://dash.infinityfree.com (for example "Log in with GitHub") → **Create Account** → choose a free
-   subdomain, for example `nurdaulet-kalmurzayev.infinityfreeapp.com`.
-2. Build the release with the public address: `SITE_URL=https://<subdomain> node scripts/build.mjs`.
-3. Open **Control Panel → Online File Manager → htdocs**, delete the default `index2.html`, and upload the **contents** of
-   `dist/`, including `.htaccess`, `contact.php` and `private/.htaccess`.
-4. In the control panel, enable the free SSL certificate and wait until `https://` works.
-5. Run the hosted checks: `node scripts/browser-tests.cjs https://<subdomain> out.json`, plus one real form
-   submission, a second submission within 60 s (expect "wait a minute"), and `https://<subdomain>/private/messages.jsonl` (expect 403).
+1. Signed in at https://dash.infinityfree.com → **Create Account** → free subdomain `24b031830.freedev.app`.
+   The account password was generated by the host and never typed or shown to the AI tool.
+2. Built the release with the public address: `SITE_URL=https://24b031830.freedev.app node scripts/build.mjs`.
+3. Zipped the **contents** of `dist/` (including `.htaccess`, `contact.php` and `private/.htaccess`), opened
+   **File Manager → htdocs → Upload & Unzip**, and deleted the default `index2.html`.
+4. HTTPS worked at once: the `freedev.app` subdomain is covered by the host's certificate.
+5. Ran the hosted checks in Chrome (table above) and `node scripts/browser-tests.cjs https://24b031830.freedev.app out.json` (12/12).
+6. After fixing DEF-12 and the privacy text, rebuilt and uploaded again, and repeated the checks.
 
 ## 3. Reflection (what changed from first prompt to launch)
 
@@ -48,7 +69,7 @@ checked against my acceptance criteria.
 Verification was the most important part of the work. When all 42 generated tests passed on the first run, I did
 not trust it. I broke the site on purpose six times, and the tests caught every break. When the refactoring agent
 said the output was unchanged, I compared every built file byte by byte with my own snapshot. When the review agent
-listed twelve findings, I reproduced each one before acting. I accepted seven, corrected two and rejected one. For
+listed twelve findings, I reproduced each one before acting. I accepted seven, corrected two and rejected one, and accepted an eighth after checking it on the host. For
 example, it suggested removing the `X-Forwarded-Proto` condition from the HTTPS redirect. I kept it, because on a
 proxied free host that change can create an endless redirect.
 
@@ -63,8 +84,9 @@ I switched to relative links, which work on both hosts. Lighthouse then showed S
 must be absolute, so I generate them from the public address at build time. After these fixes the live site scores
 100 for accessibility, best practices and SEO, and 96–100 for performance.
 
-Remaining limitations: the InfinityFree release still needs my sign-in, so the PHP form has only been checked
-statically and not on a real server. The manual test with another person has not been done yet. Firefox and Safari
-were not tested. The next improvement I would make is to run the contact handler on the real host and to add
-automated runtime tests for it (valid message, honeypot, foreign origin, rate limit). This would close the biggest
-gap the review found.
+The real host taught me two more things. First, the free plan puts a JavaScript cookie check in front of every
+site, so my statement "this site uses no cookies" was no longer true for visitors, and I rewrote it in three
+languages. Second, the host caches HTML for 30 days, which I only noticed because my own fix did not appear. On
+the real server the contact handler worked: messages are stored, the rate limit answers in Kazakh, and the private
+folder returns 403. Remaining limitations: the manual test with another person has not been done yet, the rate
+limit was not tested from two networks, and Firefox and Safari were not tested.

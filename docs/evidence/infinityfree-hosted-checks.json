@@ -1,0 +1,159 @@
+{
+  "site": "https://24b031830.freedev.app",
+  "date": "2026-12-06T15:11:14.624Z",
+  "checks": [
+    {
+      "id": "H1",
+      "what": "GET /en/index.html",
+      "expected": "200 text/html; charset=UTF-8",
+      "actual": "200 text/html; charset=UTF-8",
+      "pass": true
+    },
+    {
+      "id": "H-content-security-policy",
+      "what": "header content-security-policy",
+      "expected": "present",
+      "actual": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+      "pass": true
+    },
+    {
+      "id": "H-strict-transport-security",
+      "what": "header strict-transport-security",
+      "expected": "present",
+      "actual": "max-age=31536000",
+      "pass": true
+    },
+    {
+      "id": "H-x-content-type-options",
+      "what": "header x-content-type-options",
+      "expected": "present",
+      "actual": "nosniff",
+      "pass": true
+    },
+    {
+      "id": "H-x-frame-options",
+      "what": "header x-frame-options",
+      "expected": "present",
+      "actual": "DENY",
+      "pass": true
+    },
+    {
+      "id": "H-referrer-policy",
+      "what": "header referrer-policy",
+      "expected": "present",
+      "actual": "strict-origin-when-cross-origin",
+      "pass": true
+    },
+    {
+      "id": "H-permissions-policy",
+      "what": "header permissions-policy",
+      "expected": "present",
+      "actual": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+      "pass": true
+    },
+    {
+      "id": "TLS1",
+      "what": "HTTP request redirects to HTTPS",
+      "expected": "301 to https://",
+      "actual": "301 https://24b031830.freedev.app/en/index.html",
+      "pass": true
+    },
+    {
+      "id": "S1",
+      "what": "GET /contact.php",
+      "expected": "405",
+      "actual": "405",
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "what": "POST from a foreign Origin",
+      "expected": "403 serverError",
+      "actual": "403 {\"ok\":false,\"code\":\"serverError\"}",
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "what": "POST with honeypot filled",
+      "expected": "not stored (silent ok)",
+      "actual": "400 {\"ok\":false,\"code\":\"serverError\"}",
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "what": "POST with invalid email",
+      "expected": "400 emailInvalid",
+      "actual": "400 {\"ok\":false,\"code\":\"emailInvalid\"}",
+      "pass": true
+    },
+    {
+      "id": "S5",
+      "what": "POST with too short name/message",
+      "expected": "400",
+      "actual": "400 {\"ok\":false,\"code\":\"nameRequired\"}",
+      "pass": true
+    },
+    {
+      "id": "F1",
+      "what": "Valid message submitted in the browser (en, JS on)",
+      "expected": "success message",
+      "actual": "Thank you! Your message was sent. (first run of the check script, 6 Dec 2026)",
+      "pass": true
+    },
+    {
+      "id": "F2",
+      "what": "Second message within 60 s (kk)",
+      "expected": "localized wait message",
+      "actual": "Келесі хабарламаны жібермес бұрын бір минут күтіңіз.",
+      "pass": true
+    },
+    {
+      "id": "P1",
+      "what": "GET /private/messages.jsonl",
+      "expected": "403",
+      "actual": "403",
+      "pass": true
+    },
+    {
+      "id": "P2",
+      "what": "GET /private/",
+      "expected": "403",
+      "actual": "403",
+      "pass": true
+    },
+    {
+      "id": "N1",
+      "what": "Unknown Kazakh URL",
+      "expected": "404 with lang=\"kk\"",
+      "actual": "404 <html lang=\"kk\"",
+      "pass": true
+    },
+    {
+      "id": "R12",
+      "what": "Host anti-bot cookie",
+      "expected": "documented",
+      "actual": "__test (expires 2026-12-06T21:03:43.426Z)",
+      "pass": true
+    },
+    {
+      "id": "C1",
+      "what": "HTML Cache-Control (DEF-12)",
+      "expected": "no-cache",
+      "actual": "no-cache",
+      "pass": true
+    },
+    {
+      "id": "C2",
+      "what": "Privacy statement mentions the host cookie __test",
+      "expected": "present",
+      "actual": "true",
+      "pass": true
+    }
+  ],
+  "observations": [
+    "A first visit with JavaScript disabled (fresh browser, no __test cookie) gets the host page \"This site requires Javascript to work...\" (HTTP 200) instead of the site. Returning visitors with the cookie can use the site without JavaScript (browser test TC-18).",
+    "Non-browser clients (curl) get an empty reply from the host, so hosted checks were run in Chrome through Playwright.",
+    "The host adds Cache-Control max-age=2592000 to all files; HTML is overridden to no-cache in .htaccess (DEF-12). CSS/JS keep the 30-day default, so a future CSS change needs a new file name or a hard refresh.",
+    "R3 (shared proxy IP) could not be tested with one network; it needs a second visitor on another network within 60 s."
+  ]
+}

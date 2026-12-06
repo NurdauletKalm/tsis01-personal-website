@@ -59,7 +59,7 @@ as "car dealership, Almaty".
 | Bias in generated text | Medium / medium | AI drafts tended to be promotional ("passionate", "expert"). I rewrote the text in a neutral first person and checked that the KK/RU/EN versions say the same thing. |
 | Account security | Medium / high | InfinityFree, GitHub and email accounts use unique passwords that I entered myself (never given to the AI tool). The repository contains no credentials (secret scan). Form messages are stored outside public access. |
 | Form abuse / spam | Medium / low | Server-side validation, honeypot field, 60-second rate limit per IP hash, size limits. |
-| Visitor privacy | Low / medium | No cookies, analytics or third-party requests. IP addresses are hashed for rate limiting and not stored with messages. Messages are deleted after reply. |
+| Visitor privacy | Low / medium | No analytics, trackers, third-party requests or cookies of my own. The host adds one technical anti-bot cookie (`__test`), which the privacy statement names. IP addresses are hashed for rate limiting and not stored with messages. Messages are deleted after reply. |
 
 ## 4. Contact method
 

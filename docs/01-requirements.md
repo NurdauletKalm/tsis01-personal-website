@@ -38,7 +38,7 @@ was edited by me. My changes are listed in §6.
 | NFR-01 | Responsiveness | No horizontal scroll from 320 px to 1920 px; mobile menu below 760 px. | TC-12 |
 | NFR-02 | Usability | Any page reachable in one click from any page; identical navigation on all pages. | TC-01, TC-02 |
 | NFR-03 | Accessibility | `lang` matches the page; skip link; landmarks; visible focus; labels on all inputs; alt text on all images; colour contrast ≥ 4.5:1; Lighthouse Accessibility ≥ 90. | TC-13 |
-| NFR-04 | Privacy | Automated scan finds no phone number, address, birth date or grades in the built site; privacy statement on Contact; no cookies or trackers. | TC-14 |
+| NFR-04 | Privacy | Automated scan finds no phone number, address, birth date or grades in the built site; privacy statement on Contact; no trackers and no cookies set by the site (the host's anti-bot cookie is disclosed). | TC-14 |
 | NFR-05 | Security | HTTPS only (HTTP → HTTPS redirect); server-side validation; CSRF-safe same-origin check; honeypot and 60 s rate limit; messages stored outside public access (`.htaccess` deny); no secrets in the repository; security headers. | TC-10, TC-15, TC-16 |
 | NFR-06 | Performance | No framework or CDN; each page < 200 KB total transfer; Lighthouse Performance ≥ 85 on mobile. | TC-13 |
 | NFR-07 | Maintainability | Content in `src/content/{kk,ru,en}.json`, templates separate; one CSS file; a build script generates all pages; README and AGENTS.md; automated tests. | TC-17 |

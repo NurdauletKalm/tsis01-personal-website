@@ -27,13 +27,13 @@ repository is on GitHub.
 | R7 focus order ≠ visual order | **Accepted** | Browser test TC-13b showed Tab going brand → KK/RU/EN → Home. After the fix: brand → Home…Contact → KK/RU/EN. |
 | R8 redirected result not focused | **Accepted** | The status is now focused and scrolled into view. |
 | R9 client/server length rules differ | **Accepted** | `'😀'.length` is 2 in JS vs 1 in PHP. Both now count code points and trim Unicode spaces. |
-| R4 add HSTS, drop the `X-Forwarded-Proto` condition | **Corrected** | I added HSTS and Permissions-Policy, but **kept** the `X-Forwarded-Proto` condition. Free hosts often terminate TLS at a proxy, and removing it can cause an endless redirect. To be checked on the InfinityFree host. |
-| R10 PHP never executed in tests | **Corrected** | Valid gap, but PHP is not installed on my PC and adding it is outside scope. I documented TC-10 as "partly", and the runtime checks (valid, honeypot, foreign origin, rate limit) are planned against the live InfinityFree host with `curl`. |
+| R4 add HSTS, drop the `X-Forwarded-Proto` condition | **Corrected** | I added HSTS and Permissions-Policy, but **kept** the `X-Forwarded-Proto` condition. Free hosts often terminate TLS at a proxy, and removing it can cause an endless redirect. Confirmed on InfinityFree: `http://` gives one 301 to `https://` and no redirect loop. |
+| R10 PHP never executed in tests | **Corrected** | Valid gap, but PHP is not installed on my PC and adding it is outside scope. Instead of adding a local PHP setup, I ran the runtime checks on the real InfinityFree host (valid message, honeypot, foreign origin, invalid fields, 405, rate limit, 403 on the stored file); `curl` is blocked there, so they run in Chrome. |
 | R11 duplicated constants and CSP in dev server and tests | **Rejected** | The dev server is not deployed (its CSP never reaches visitors), and changing the test helpers just before the deadline adds risk for no user-visible gain. Recorded as a maintainability follow-up. |
-| R3 proxy makes all visitors share one IP | Unverified | It can only be checked on the live InfinityFree host. |
-| R12 InfinityFree anti-bot cookie / JS challenge | Unverified | It can only be checked on the live InfinityFree host. If confirmed, it will be recorded as a hosting limitation in the privacy statement. |
+| R3 proxy makes all visitors share one IP | Unverified | Needs two visitors on different networks within 60 s; not done (one network only). |
+| R12 InfinityFree anti-bot cookie / JS challenge | **Accepted** (after checking on the host) | Confirmed: the host serves `aes.js` and sets a `__test` cookie; without JS a first visit sees a "requires Javascript" page. The privacy statement now names the cookie (KK/RU/EN), and the limitation is in `08-launch.md`. |
 
-Summary: **7 accepted, 2 corrected, 1 rejected, 2 unverified**. The required minimum was 3 accepted, 1 corrected
+Summary: **8 accepted, 2 corrected, 1 rejected, 1 unverified**. The required minimum was 3 accepted, 1 corrected
 and 1 rejected.
 
 ## 3. Other AI suggestions I corrected or rejected during the work
