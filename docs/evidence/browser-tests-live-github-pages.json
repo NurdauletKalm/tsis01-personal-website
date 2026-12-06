@@ -1,6 +1,6 @@
 {
   "base": "https://nurdauletkalm.github.io/tsis01-personal-website",
-  "date": "2026-12-06T14:38:31.986Z",
+  "date": "2026-12-06T14:40:49.589Z",
   "results": [
     {
       "id": "TC-02",
@@ -11,8 +11,8 @@
     {
       "id": "TC-03",
       "name": "AC-02 navigation links stay in the current language",
-      "pass": false,
-      "detail": "kk: ../kk/index.html; kk: ../kk/education.html; kk: ../kk/projects.html; kk: ../kk/activities.html; kk: ../kk/plans.html; kk: ../kk/contact.html; ru: ../ru/index.html; ru: ../ru/education.html; ru: ../ru/projects.html; ru: ../ru/activities.html; ru: ../ru/plans.html; ru: ../ru/contact.html; en: ../en/index.html; en: ../en/education.html; en: ../en/projects.html; en: ../en/activities.html; en: ../en/plans.html; en: ../en/contact.html"
+      "pass": true,
+      "detail": ""
     },
     {
       "id": "TC-12",
@@ -53,8 +53,8 @@
     {
       "id": "TC-11",
       "name": "FR-12 unknown URL returns 404 page with a link home",
-      "pass": false,
-      "detail": "status 404 lang=null"
+      "pass": true,
+      "detail": "status 404 lang=en"
     },
     {
       "id": "TC-18",

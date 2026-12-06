@@ -9,7 +9,7 @@ const results = [];
 const rec = (id, name, pass, detail) => { results.push({ id, name, pass, detail }); console.log(`${pass ? 'PASS' : 'FAIL'} ${id} ${name}${detail ? ' — ' + detail : ''}`); };
 
 (async () => {
-  const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+  const b = await chromium.launch({ executablePath: process.env.BROWSER_EXE || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   const errors = [];
@@ -35,7 +35,7 @@ const rec = (id, name, pass, detail) => { results.push({ id, name, pass, detail 
   for (const l of LANGS) {
     await p.goto(`${base}/${l}/index.html`);
     const hrefs = await p.$$eval('#site-nav a', (as) => as.map((a) => a.getAttribute('href')));
-    for (const h of hrefs) { const u = new URL(h, p.url()); if (!u.pathname.includes(`/${l}/`)) { // includes(): the site may live in a sub-folder (GitHub Pages) ok = false; bad.push(`${l}: ${h}`); } }
+    for (const h of hrefs) { const u = new URL(h, p.url()); if (!u.pathname.includes(`/${l}/`)) /* sub-folder safe (GitHub Pages) */ { ok = false; bad.push(`${l}: ${h}`); } }
   }
   rec('TC-03', 'AC-02 navigation links stay in the current language', ok, bad.join('; '));
 

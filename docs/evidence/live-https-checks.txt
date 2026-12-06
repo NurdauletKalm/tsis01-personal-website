@@ -1,0 +1,16 @@
+# Live HTTPS checks 2026-12-06T19:43:08+05:00
+## http:// -> https:// redirect
+HTTP/1.1 301 Moved Permanently
+Location: https://nurdauletkalm.github.io/tsis01-personal-website/en/index.html
+## HTTPS + UTF-8 + lang
+kk: 200 text/html; charset=utf-8 <html lang="kk"
+ru: 200 text/html; charset=utf-8 <html lang="ru"
+en: 200 text/html; charset=utf-8 <html lang="en"
+## Kazakh characters served correctly
+Нұрдәулет Қалмұрзаев
+## all 21 pages + assets return 200
+21/21 pages 200
+200 assets/css/site.css
+200 assets/js/main.js
+200 assets/js/redirect.js
+200 assets/favicon.svg

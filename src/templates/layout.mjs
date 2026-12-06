@@ -36,6 +36,15 @@ export function pageHref(lang, page) {
   return `../${lang}/${page}.html`;
 }
 
+/**
+ * Absolute URL for canonical / hreflang links (search engines require absolute URLs). The public address is
+ * given at build time with SITE_URL (e.g. https://user.github.io/repo); without it the links stay relative.
+ */
+export function absoluteHref(lang, page) {
+  const site = (process.env.SITE_URL || '').replace(/\/+$/, '');
+  return site ? `${site}/${lang}/${page}.html` : pageHref(lang, page);
+}
+
 /** External link that opens in a new tab with an accessible note (FR-06). */
 export function extLink(t, href, text, cls = '') {
   const c = cls ? ` class="${esc(cls)}"` : '';
@@ -49,7 +58,7 @@ export function layout({ t, lang, page, body, langNames = {} }) {
   const meta = t.meta.pages[PAGES[page]];
 
   const alternates = LANGS.map(
-    (l) => `<link rel="alternate" hreflang="${l}" href="${pageHref(l, page)}">`,
+    (l) => `<link rel="alternate" hreflang="${l}" href="${absoluteHref(l, page)}">`,
   ).join('\n    ');
 
   const nav = NAV_PAGES.map((p) => {
@@ -72,9 +81,9 @@ export function layout({ t, lang, page, body, langNames = {} }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${esc(meta.title)}</title>
     <meta name="description" content="${esc(meta.description)}">
-    <link rel="canonical" href="${pageHref(lang, page)}">
+    <link rel="canonical" href="${absoluteHref(lang, page)}">
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${pageHref(DEFAULT_LANG, page)}">
+    <link rel="alternate" hreflang="x-default" href="${absoluteHref(DEFAULT_LANG, page)}">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/site.css">
 </head>

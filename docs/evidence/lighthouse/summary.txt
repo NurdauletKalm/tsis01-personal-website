@@ -1,0 +1,3 @@
+kk-index     Performance 100 | Accessibility 100 | Best Practices 100 | SEO 82 | weight 8 KB
+ru-contact   Performance 100 | Accessibility 100 | Best Practices 100 | SEO 82 | weight 9 KB
+en-projects  Performance 100 | Accessibility 100 | Best Practices 100 | SEO 82 | weight 8 KB
