@@ -88,5 +88,5 @@ The real host taught me two more things. First, the free plan puts a JavaScript 
 site, so my statement "this site uses no cookies" was no longer true for visitors, and I rewrote it in three
 languages. Second, the host caches HTML for 30 days, which I only noticed because my own fix did not appear. On
 the real server the contact handler worked: messages are stored, the rate limit answers in Kazakh, and the private
-folder returns 403. Remaining limitations: the manual test with another person has not been done yet, the rate
+folder returns 403. A classmate, Aiman, tested the live site on her Android phone with my checklist and found no problems. Remaining limitations: the rate
 limit was not tested from two networks, and Firefox and Safari were not tested.

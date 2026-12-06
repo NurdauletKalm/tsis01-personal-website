@@ -15,7 +15,7 @@
 | Live HTTPS checks (curl) | public URL | HTTP→HTTPS 301; UTF-8; correct `lang`; Kazakh letters intact; 21/21 pages and assets 200 | `evidence/live-https-checks.txt` |
 | No-JS form result (DEF-01) | my PC, Chrome with JS off | localized message shown | `evidence/def01-nojs-check.txt` |
 | Refactor safety (E5) | my PC | `dist/` byte-identical (29 files) | `evidence/e5-refactor-verification.txt` |
-| Manual test with another person | – | **not done yet** (checklist ready: `user-test-checklist.md`) | – |
+| Manual test with another person (Aiman) | Xiaomi Redmi Note 10 Pro, live InfinityFree site | **Pass** — tasks U1–U7 completed, no defects reported | `user-test-checklist.md` |
 
 ## 2. Test cases
 
@@ -44,7 +44,7 @@
 | TC-21 | No JavaScript errors and no failed requests | browser | Pass |
 | TC-22 | Browser compatibility: Chrome and Edge (Chromium); Firefox not installed | browser | Pass (Chrome, Edge) |
 | TC-23 | Performance / page weight | Lighthouse | Pass (96–100, ≤ 9 KB) |
-| TC-24 | Manual user test with another person | manual | Not done |
+| TC-24 | Manual user test with another person (Aiman, Xiaomi Redmi Note 10 Pro) | manual | Pass (no defects reported) |
 
 ## 3. Requirements traceability
 
