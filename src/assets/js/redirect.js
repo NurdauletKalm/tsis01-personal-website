@@ -15,5 +15,5 @@
       if (LANGS.indexOf(code) !== -1) lang = code;
     }
   }
-  window.location.replace('/' + (lang || 'kk') + '/index.html');
+  window.location.replace((lang || 'kk') + '/index.html'); // relative: works at a root or in a sub-folder
 })();

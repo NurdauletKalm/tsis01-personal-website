@@ -58,7 +58,7 @@ test('NFR-03/FR-01 main nav has 6 links and exactly one aria-current="page" (non
     assert.equal(links.length, 6, `${file}: nav has ${links.length} links`);
     assert.deepEqual(
       links.map((a) => attr(a, 'href')),
-      NAV_PAGE_NAMES.map((p) => `/${lang}/${p}.html`),
+      NAV_PAGE_NAMES.map((p) => `../${lang}/${p}.html`),
       `${file}: nav links differ`,
     );
     const current = links.filter((a) => attr(a, 'aria-current') === 'page');
@@ -66,7 +66,7 @@ test('NFR-03/FR-01 main nav has 6 links and exactly one aria-current="page" (non
       assert.equal(current.length, 0, `${file}: 404 should have no aria-current`);
     } else {
       assert.equal(current.length, 1, `${file}: ${current.length} aria-current="page"`);
-      assert.equal(attr(current[0], 'href'), `/${lang}/${page}.html`, `${file}: aria-current on wrong link`);
+      assert.equal(attr(current[0], 'href'), `../${lang}/${page}.html`, `${file}: aria-current on wrong link`);
     }
     assert.equal((html.match(/aria-current="page"/g) || []).length, current.length, `${file}: aria-current="page" outside nav`);
   }

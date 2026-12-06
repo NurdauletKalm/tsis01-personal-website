@@ -32,7 +32,8 @@ export function esc(value) {
 
 /** Root-relative URL of a page in a language, e.g. /en/projects.html. */
 export function pageHref(lang, page) {
-  return `/${lang}/${page}.html`;
+  // Relative to a page in /{lang}/, so the site works at a domain root (InfinityFree) and in a sub-folder (GitHub Pages).
+  return `../${lang}/${page}.html`;
 }
 
 /** External link that opens in a new tab with an accessible note (FR-06). */
@@ -74,8 +75,8 @@ export function layout({ t, lang, page, body, langNames = {} }) {
     <link rel="canonical" href="${pageHref(lang, page)}">
     ${alternates}
     <link rel="alternate" hreflang="x-default" href="${pageHref(DEFAULT_LANG, page)}">
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
@@ -110,7 +111,7 @@ ${body}
       </p>
     </div>
   </footer>
-  <script type="module" src="/assets/js/main.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>
 `;

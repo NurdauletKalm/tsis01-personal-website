@@ -59,7 +59,7 @@ test('FR-11 the HTML form uses the same field names and maxlengths as contact.ph
     const form = section(readDist(`${lang}/contact.html`), '<form\\b[^>]*>', 'form');
     const formTag = tags(form, 'form')[0];
     assert.equal(attr(formTag, 'method'), 'post', `${lang}: form method`);
-    assert.equal(attr(formTag, 'action'), '/contact.php', `${lang}: form action`);
+    assert.equal(attr(formTag, 'action'), '../contact.php', `${lang}: form action`);
     const controls = Object.fromEntries(
       [...tags(form, 'input'), ...tags(form, 'textarea')].map((c) => [attr(c, 'name'), c]),
     );

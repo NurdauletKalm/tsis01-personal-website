@@ -104,7 +104,7 @@ const rec = (id, name, pass, detail) => { results.push({ id, name, pass, detail 
   const navNoJs = await q.locator('#site-nav a').last().isVisible();
   const langNoJs = await q.locator('.lang-switch a').count();
   const action = await q.getAttribute('form', 'action'); const method = await q.getAttribute('form', 'method');
-  rec('TC-18', 'NFR-08 without JS: menu links visible, language links present, form posts to /contact.php', navNoJs && langNoJs === 3 && action === '/contact.php' && method === 'post', `nav:${navNoJs} lang:${langNoJs} ${method} ${action}`);
+  rec('TC-18', 'NFR-08 without JS: menu links visible, language links present, form posts to /contact.php', navNoJs && langNoJs === 3 && /(^\/|^\.\.\/)contact\.php$/.test(action) && method === 'post', `nav:${navNoJs} lang:${langNoJs} ${method} ${action}`);
   await nojs.close();
 
   // TC-20 root redirect picks a language

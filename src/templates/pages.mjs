@@ -163,7 +163,7 @@ function contactForm(c, lang) {
     .map(([k, v]) => `data-msg-${kebab(k)}="${esc(v)}"`)
     .join('\n' + at(4, ''));
   return lines(
-    at(3, '<form id="form" class="contact-form" method="post" action="/contact.php"'),
+    at(3, '<form id="form" class="contact-form" method="post" action="../contact.php"'),
     at(4, `data-sending="${esc(f.sending)}"`),
     at(4, `${msgAttrs}>`),
     at(4, `<input type="hidden" name="lang" value="${esc(lang)}">`),

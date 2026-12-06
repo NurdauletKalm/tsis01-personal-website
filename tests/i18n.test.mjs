@@ -86,11 +86,11 @@ test('FR-02/AC-01 language switch links to the same page in all three languages 
     for (const a of links) {
       const hreflang = attr(a, 'hreflang');
       const href = attr(a, 'href');
-      assert.equal(href, `/${hreflang}/${page}.html`, `${file}: switch link ${href} (hreflang ${hreflang}) is not the same page`);
+      assert.equal(href, `../${hreflang}/${page}.html`, `${file}: switch link ${href} (hreflang ${hreflang}) is not the same page`);
       byLang[hreflang] = href;
     }
     for (const other of LANGS.filter((l) => l !== lang)) {
-      assert.equal(byLang[other], `/${other}/${page}.html`, `${file}: no switch link to ${other}`);
+      assert.equal(byLang[other], `../${other}/${page}.html`, `${file}: no switch link to ${other}`);
     }
   }
 });
@@ -99,6 +99,6 @@ test('FR-02/AC-02 navigation links stay in the current language', () => {
   for (const { file, lang, html } of pages) {
     const nav = section(html, '<nav\\b[^>]*id="site-nav"[^>]*>', 'nav');
     const hrefs = tags(nav, 'a').map((a) => attr(a, 'href'));
-    assert.deepEqual(hrefs, NAV_PAGE_NAMES.map((p) => `/${lang}/${p}.html`), `${file}: nav leaves the language`);
+    assert.deepEqual(hrefs, NAV_PAGE_NAMES.map((p) => `../${lang}/${p}.html`), `${file}: nav leaves the language`);
   }
 });
